@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ремонт окон в Тбилиси</title>
+<meta name="description" content="Ремонт и регулировка пластиковых и деревянных окон в Тбилиси. Оставьте заявку — мастер перезвонит.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Manrope:wght@400;500;700&family=Noto+Sans+Georgian:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a calm, confident local-trade poster, few hues, lots of air
+   IDEA a window cut into an old Tbilisi wall: the page is the window, the city is behind the glass
+   PICTURE large SVG window, terracotta wall, Old Town hills and fortress through the glass, a seal line drawing around the frame
+   COLOUR pure white ground, ink #0d1418, glass sky blue #bfe0f0 field, Tbilisi brick #c4532f as the one accent
+   TYPE Unbounded 500 display + Manrope text (Noto Sans Georgian for ქართული)
+   LAYOUT laptop: title and form on the left third, window filling the right; phone: title, window band, form */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1114);--ink:light-dark(#0d1418,#eef3f5);--mute:light-dark(#55626a,#9fb0b8);--line:light-dark(#e3e8ea,#1f2a30);--panel:light-dark(#f4f7f8,#121b20);--sky:light-dark(#bfe0f0,#1b3445);--sky2:light-dark(#e9f5fb,#0f2230);--brick:#c4532f;--brick2:light-dark(#a8441f,#e06b45);--frame:light-dark(#ffffff,#d9dfe2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,"Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+:lang(ka) body,:lang(ka) h1,:lang(ka) h2,:lang(ka) h3{font-family:"Noto Sans Georgian",Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Unbounded,"Noto Sans Georgian",system-ui,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,4.4vw,56px)}
+h2{font-size:clamp(28px,3.2vw,42px)}
+h3{font-size:19px;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:600 17px Unbounded,sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:28px;height:28px}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);font-weight:500}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:var(--mute);font:600 13px Manrope,sans-serif;padding:7px 11px;border-radius:999px;cursor:pointer;min-height:34px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:14px;background:var(--brick);color:#fff;font:700 16px Manrope,"Noto Sans Georgian",sans-serif;padding:0 24px;min-height:54px;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:var(--brick2)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-within,.lang button:focus-visible{outline:3px solid color-mix(in srgb,var(--brick) 55%,transparent);outline-offset:2px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:stretch}
+.lead{display:flex;flex-direction:column;gap:22px;padding-block:8px}
+.lead>p{font-size:18px;color:var(--mute);max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:600;font-size:15px}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--brick)}
+.win{position:relative;border-radius:28px;overflow:hidden;min-height:560px;background:#c4532f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='28'%3E%3Cpath d='M0 27h60M0 13h60M30 0v13M0 14v14' stroke='%23a6411f' stroke-width='2'/%3E%3C/svg%3E")}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(0,0,0,.14))}
+.win svg{position:absolute;inset:0;width:100%;height:100%}
+.seal{stroke-dasharray:3400;stroke-dashoffset:3400;animation:seal 2.4s .3s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes seal{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.seal{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+form{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,28px)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select,textarea{font:16px Manrope,"Noto Sans Georgian",sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:12px;padding:0 14px;min-height:50px;width:100%}
+textarea{padding:12px 14px;min-height:84px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-weight:600;font-size:14px;padding:0;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;min-height:0;cursor:pointer}
+.chip span{display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:var(--bg);font-size:14px;font-weight:500;cursor:pointer;user-select:none}
+.chip input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.small{font-size:13px;color:var(--mute)}
+.err{color:var(--brick2);font-size:14px;font-weight:600;min-height:1em}
+.done{display:none;gap:14px;text-align:left;padding:8px 0}
+.done.on{display:grid}
+.done h3{font-size:24px}
+.sent form{display:none}
+.svc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px)}
+.list{border-top:1px solid var(--ink)}
+.list div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.list p{color:var(--mute)}
+.steps{background:var(--ink);color:var(--bg)}
+.steps .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:44px}
+.steps .grid div{display:grid;gap:12px;align-content:start;border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent);padding-top:20px}
+.steps svg{width:56px;height:56px}
+.steps p{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.area{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+.dist{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.dist span{padding:8px 14px;border-radius:999px;background:var(--sky2);font-weight:500;font-size:15px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details:first-child{border-top:1px solid var(--ink)}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font:500 22px Unbounded,sans-serif;line-height:1;color:var(--brick)}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--mute);max-width:60ch}
+.cta{background:var(--brick);color:#fff}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.cta .btn{background:#fff;color:#0d1418}
+.cta .btn:hover{background:#ffe9e1}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;color:var(--mute);font-size:14px}
+@media(max-width:900px){.links{display:none}.hero{grid-template-columns:minmax(0,1fr)}.win{min-height:340px;order:-1}.lead{order:0}.svc,.area{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row2,.list div,.steps .grid{grid-template-columns:minmax(0,1fr)}.list div{gap:6px}.win{min-height:260px;border-radius:20px}nav .btn{display:none}.lang{margin-left:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Okna Tbilisi"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="5" fill="#c4532f"/><rect x="7" y="7" width="14" height="14" rx="1.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M14 7v14M7 14h14" stroke="#fff" stroke-width="2.2"/></svg>Okna&nbsp;Tbilisi</a>
+  <div class="links"><a href="#services" data-i="nServices">Услуги</a><a href="#how" data-i="nHow">Как работаем</a><a href="#faq" data-i="nFaq">Вопросы</a></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="ka">ქარ</button><button type="button" data-l="ru">Рус</button><button type="button" data-l="en">Eng</button></div>
+  <a class="btn" href="#request" data-i="nCta" style="min-height:44px">Оставить заявку</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+  <div class="lead" id="request">
+    <h1 data-i="h1">Окна, из которых не дует</h1>
+    <p data-i="sub">Ремонтируем и регулируем пластиковые, алюминиевые и деревянные окна по всему Тбилиси. Оставьте заявку — мастер перезвонит и согласует время.</p>
+    <div class="facts"><span data-i="f1">Выезд в день заявки</span><span data-i="f2">Цена до начала работ</span><span data-i="f3">Гарантия на работу</span></div>
+    <div id="formBox">
+      <form id="lf" novalidate>
+        <div class="row2">
+          <label class="f"><span data-i="lName">Имя</span><input id="name" name="name" autocomplete="name" maxlength="80" required></label>
+          <label class="f"><span data-i="lPhone">Телефон</span><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+995 5__ __ __ __" maxlength="30" required></label>
+        </div>
+        <fieldset><legend data-i="lWhat">Что случилось</legend>
+          <div class="chips" id="chips"></div>
+        </fieldset>
+        <div class="row2">
+          <label class="f"><span data-i="lDistrict">Район</span><select id="district" name="district"></select></label>
+          <label class="f"><span data-i="lTime">Когда удобно</span><select id="when" name="when"></select></label>
+        </div>
+        <label class="f"><span data-i="lNote">Комментарий</span><textarea id="note" name="note" maxlength="1000" data-ph="phNote" placeholder="Например: три окна, одно не закрывается"></textarea></label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn" id="send" type="submit" data-i="send">Вызвать мастера</button>
+        <p class="small" data-i="privacy">Телефон нужен только чтобы перезвонить. Никакого спама.</p>
+      </form>
+      <div class="done" id="done" role="status">
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#c4532f"/><path d="M17 29l7 7 15-16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 data-i="okT">Заявка принята</h3>
+        <p data-i="okP">Мастер перезвонит в течение 30 минут в рабочее время, с 9:00 до 21:00.</p>
+        <button class="btn" type="button" id="again" style="justify-self:start" data-i="again">Отправить ещё одну</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="win" aria-hidden="true">
+    <svg viewBox="0 0 700 760" preserveAspectRatio="xMidYMid meet" style="z-index:1">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+        <linearGradient id="glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <pattern id="brk" width="60" height="28" patternUnits="userSpaceOnUse"><rect width="60" height="28" fill="#c4532f"/><path d="M0 27.5h60M30 0v14M0 14h60M0 14v14M60 14v14" stroke="#a6411f" stroke-width="2"/></pattern>
+        <clipPath id="glass"><rect x="150" y="150" width="400" height="470"/></clipPath>
+      </defs>
+            <g clip-path="url(#glass)">
+        <rect x="150" y="150" width="400" height="470" fill="url(#sky)"/>
+        <circle cx="460" cy="250" r="38" fill="#fff" opacity=".8"/>
+        <path d="M150 470 C230 400 300 420 360 380 S480 330 550 360 V620 H150Z" fill="#8fb3a2" opacity=".55"/>
+        <path transform="translate(140 -40)" d="M300 395 h14 v-22 h10 v22 h30 v-30 h12 v30 h26 v-18 h10 v18 h20 L420 430 H300Z" fill="#6f7f7a"/>
+        <path d="M150 520 C240 460 330 500 420 470 S520 450 550 470 V620 H150Z" fill="#5e8a77"/>
+        <g id="houses"></g>
+        <path d="M150 600 C260 585 420 590 550 600 V620 H150Z" fill="#3e5f55"/>
+        <path d="M150 150 L380 150 L150 420Z" fill="url(#glare)"/>
+      </g>
+      <rect x="128" y="128" width="444" height="514" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="10" transform="translate(6 8)"/>
+      <rect x="128" y="128" width="444" height="514" rx="4" fill="none" stroke="var(--frame)" stroke-width="44"/>
+      <rect x="340" y="150" width="20" height="470" fill="var(--frame)"/>
+      <rect x="150" y="150" width="190" height="470" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="2"/>
+      <rect x="360" y="150" width="190" height="470" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="2"/>
+      <rect x="318" y="370" width="10" height="52" rx="5" fill="#9aa5ab"/><rect x="372" y="370" width="10" height="52" rx="5" fill="#9aa5ab"/>
+      <rect class="seal" x="146" y="146" width="408" height="478" fill="none" stroke="#0d1418" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="96" y="642" width="508" height="34" rx="3" fill="#e9ecee"/><rect x="96" y="672" width="508" height="10" fill="#000" opacity=".12"/>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band" id="services"><div class="wrap svc">
+  <div><h2 data-i="sT">Что чиним</h2><p class="small" style="margin-top:14px;font-size:16px" data-i="sP">Работаем с окнами и балконными дверями любых профилей. Если окно можно спасти — спасём, а не продадим новое.</p></div>
+  <div class="list" id="svcList"></div>
+</div></section>
+
+<section class="band steps" id="how"><div class="wrap">
+  <h2 data-i="hT">Три шага до тёплой квартиры</h2>
+  <div class="grid" id="stepGrid"></div>
+</div></section>
+
+<section class="band"><div class="wrap area">
+  <div><h2 data-i="aT">Приезжаем во все районы Тбилиси</h2><div class="dist" id="dist"></div></div>
+  <div id="faq"></div>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+  <h2 data-i="cT" style="max-width:16em">Пока не началась зима — самое время</h2>
+  <a class="btn" href="#request" data-i="nCta">Оставить заявку</a>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <span>© <span id="yr"></span> Okna Tbilisi</span><span data-i="foot">Ремонт и регулировка окон · Тбилиси, Грузия</span>
+</div></footer>
+
+<script>
+{
+const T={
+ru:{nServices:"Услуги",nHow:"Как работаем",nFaq:"Вопросы",nCta:"Оставить заявку",h1:"Окна, из которых не дует",sub:"Ремонтируем и регулируем пластиковые, алюминиевые и деревянные окна по всему Тбилиси. Оставьте заявку — мастер перезвонит и согласует время.",f1:"Выезд в день заявки",f2:"Цена до начала работ",f3:"Гарантия на работу",lName:"Имя",lPhone:"Телефон",lWhat:"Что случилось",lDistrict:"Район",lTime:"Когда удобно",lNote:"Комментарий",phNote:"Например: три окна, одно не закрывается",send:"Вызвать мастера",privacy:"Телефон нужен только чтобы перезвонить. Никакого спама.",okT:"Заявка принята",okP:"Мастер перезвонит в течение 30 минут в рабочее время, с 9:00 до 21:00.",again:"Отправить ещё одну",sT:"Что чиним",sP:"Работаем с окнами и балконными дверями любых профилей. Если окно можно спасти — спасём, а не продадим новое.",hT:"Три шага до тёплой квартиры",aT:"Приезжаем во все районы Тбилиси",cT:"Пока не началась зима — самое время",foot:"Ремонт и регулировка окон · Тбилиси, Грузия",
+eName:"Как к вам обращаться?",ePhone:"Проверьте номер телефона",eNet:"Не получилось отправить. Проверьте интернет и попробуйте ещё раз.",sending:"Отправляем…",anyD:"Не знаю / другой",
+chips:["Дует","Не закрывается","Сломана ручка","Запотевает","Треснул стеклопакет","Москитная сетка","Балконная дверь"],
+times:["Как можно скорее","Сегодня","Завтра","На выходных"],
+svc:[["Регулировка фурнитуры","Окно перестаёт продувать, створка закрывается легко и плотно."],["Замена уплотнителя","Новая резина по всему контуру: тише, теплее, без сквозняков."],["Ручки и фурнитура","Меняем сломанные ручки, петли, запоры, ставим детские замки."],["Стеклопакеты","Замена треснувшего или запотевшего стеклопакета, в том числе на энергосберегающий."],["Деревянные окна","Утепление, ремонт рам и створок в старых тбилисских домах."],["Москитные сетки","Изготовим по размеру и поставим за один визит."]],
+steps:[["Заявка","Оставляете телефон и пару слов о проблеме. Это минута."],["Звонок мастера","Уточняем детали, называем примерную цену и время приезда."],["Ремонт на месте","Обычно за один визит. Цена не меняется после начала работ."]],
+faq:[["Сколько стоит выезд?","Мастер назовёт стоимость выезда и работ по телефону, ещё до приезда."],["Сколько времени занимает ремонт?","Регулировка одного окна — около получаса. Замена стеклопакета обычно требует замера и второго визита."],["Вы работаете с деревянными окнами?","Да, в том числе со старыми рамами в исторических домах."],["Есть ли гарантия?","Да, на выполненные работы и установленные детали."]]},
+ka:{nServices:"სერვისები",nHow:"როგორ ვმუშაობთ",nFaq:"კითხვები",nCta:"განაცხადის დატოვება",h1:"ფანჯრები, საიდანაც არ უბერავს",sub:"ვარემონტებთ და ვარეგულირებთ პლასტმასის, ალუმინისა და ხის ფანჯრებს მთელ თბილისში. დატოვეთ განაცხადი — ოსტატი დაგირეკავთ და შევათანხმებთ დროს.",f1:"გამოძახება იმავე დღეს",f2:"ფასი სამუშაოს დაწყებამდე",f3:"გარანტია სამუშაოზე",lName:"სახელი",lPhone:"ტელეფონი",lWhat:"რა მოხდა",lDistrict:"რაიონი",lTime:"როდის გაწყობთ",lNote:"კომენტარი",phNote:"მაგალითად: სამი ფანჯარა, ერთი არ იკეტება",send:"ოსტატის გამოძახება",privacy:"ტელეფონი გვჭირდება მხოლოდ დასარეკად. სპამის გარეშე.",okT:"განაცხადი მიღებულია",okP:"ოსტატი დაგირეკავთ 30 წუთში, სამუშაო საათებში 9:00-დან 21:00-მდე.",again:"კიდევ ერთის გაგზავნა",sT:"რას ვარემონტებთ",sP:"ვმუშაობთ ნებისმიერი პროფილის ფანჯრებსა და აივნის კარებზე. თუ ფანჯრის გადარჩენა შეიძლება — გადავარჩენთ, ახალს არ მოგყიდით.",hT:"სამი ნაბიჯი თბილ ბინამდე",aT:"მოვდივართ თბილისის ყველა რაიონში",cT:"სანამ ზამთარი დაიწყება — ახლაა დრო",foot:"ფანჯრების შეკეთება და რეგულირება · თბილისი, საქართველო",
+eName:"როგორ მოგმართოთ?",ePhone:"შეამოწმეთ ტელეფონის ნომერი",eNet:"ვერ გაიგზავნა. შეამოწმეთ ინტერნეტი და სცადეთ ხელახლა.",sending:"იგზავნება…",anyD:"არ ვიცი / სხვა",
+chips:["უბერავს","არ იკეტება","სახელური გატყდა","ორთქლდება","მინაპაკეტი გაიბზარა","კოღოს ბადე","აივნის კარი"],
+times:["რაც შეიძლება მალე","დღეს","ხვალ","შაბათ-კვირას"],
+svc:[["ფურნიტურის რეგულირება","ფანჯარა აღარ უბერავს, ფრთა მარტივად და მჭიდროდ იკეტება."],["შუასადების შეცვლა","ახალი რეზინი მთელ კონტურზე: უფრო მშვიდი, თბილი, ორპირის გარეშე."],["სახელურები და ფურნიტურა","ვცვლით გატეხილ სახელურებს, ანჯამებს, საკეტებს, ვაყენებთ ბავშვის საკეტებს."],["მინაპაკეტები","გაბზარული ან ორთქლიანი მინაპაკეტის შეცვლა, მათ შორის ენერგოდამზოგავით."],["ხის ფანჯრები","დათბუნება, ჩარჩოებისა და ფრთების შეკეთება ძველ თბილისურ სახლებში."],["კოღოს ბადეები","დავამზადებთ ზომაზე და დავაყენებთ ერთ ვიზიტში."]],
+steps:[["განაცხადი","ტოვებთ ტელეფონს და ორ სიტყვას პრობლემაზე. ერთი წუთია."],["ოსტატის ზარი","ვაზუსტებთ დეტალებს, გეუბნებით სავარაუდო ფასსა და მოსვლის დროს."],["შეკეთება ადგილზე","ჩვეულებრივ ერთ ვიზიტში. ფასი არ იცვლება სამუშაოს დაწყების შემდეგ."]],
+faq:[["რა ღირს გამოძახება?","ოსტატი გეტყვით გამოძახებისა და სამუშაოს ფასს ტელეფონით, მოსვლამდე."],["რამდენ ხანს გრძელდება შეკეთება?","ერთი ფანჯრის რეგულირება — დაახლოებით ნახევარი საათი. მინაპაკეტის შეცვლას ჩვეულებრივ სჭირდება აზომვა და მეორე ვიზიტი."],["ხის ფანჯრებზე მუშაობთ?","დიახ, მათ შორის ძველ ჩარჩოებზე ისტორიულ სახლებში."],["არის გარანტია?","დიახ, შესრულებულ სამუშაოსა და დაყენებულ დეტალებზე."]]},
+en:{nServices:"Services",nHow:"How it works",nFaq:"FAQ",nCta:"Request a visit",h1:"Windows that stop the draught",sub:"We repair and adjust uPVC, aluminium and wooden windows all over Tbilisi. Leave a request and a technician will call you back to agree a time.",f1:"Same-day visits",f2:"Price agreed before work",f3:"Work guaranteed",lName:"Name",lPhone:"Phone",lWhat:"What's wrong",lDistrict:"District",lTime:"When suits you",lNote:"Comment",phNote:"E.g. three windows, one won't close",send:"Call a technician",privacy:"We only use your number to call you back. No spam.",okT:"Request received",okP:"A technician will call within 30 minutes during working hours, 9:00 to 21:00.",again:"Send another",sT:"What we fix",sP:"Windows and balcony doors of any profile. If a window can be saved, we save it rather than sell you a new one.",hT:"Three steps to a warm flat",aT:"We come to every district of Tbilisi",cT:"Before winter sets in is the right time",foot:"Window repair and adjustment · Tbilisi, Georgia",
+eName:"What should we call you?",ePhone:"Please check the phone number",eNet:"Couldn't send. Check your connection and try again.",sending:"Sending…",anyD:"Not sure / other",
+chips:["Draughty","Won't close","Broken handle","Fogging up","Cracked glass unit","Mosquito net","Balcony door"],
+times:["As soon as possible","Today","Tomorrow","At the weekend"],
+svc:[["Hardware adjustment","No more draughts; the sash closes easily and tightly."],["Seal replacement","New rubber all round: quieter, warmer, no draughts."],["Handles and hardware","Broken handles, hinges and locks replaced; child locks fitted."],["Glass units","Cracked or fogged units replaced, energy-saving glass available."],["Wooden windows","Insulation and frame repair in old Tbilisi houses."],["Mosquito nets","Made to measure and fitted in one visit."]],
+steps:[["Request","Leave your number and a few words about the problem. It takes a minute."],["Technician calls","We clarify the details and give you a rough price and arrival time."],["Repair on site","Usually in one visit. The price doesn't change once work starts."]],
+faq:[["How much is a call-out?","The technician tells you the call-out and job price by phone before coming."],["How long does a repair take?","Adjusting one window takes about half an hour. Replacing a glass unit usually needs measuring and a second visit."],["Do you work on wooden windows?","Yes, including old frames in historic houses."],["Is there a guarantee?","Yes, on the work done and the parts fitted."]]}};
+const D={ru:["Ваке","Сабуртало","Ваке-Сабуртало","Мтацминда","Старый город","Чугурети","Дидубе","Надзаладеви","Глдани","Исани","Самгори","Дидгори"],ka:["ვაკე","საბურთალო","ვაკე-საბურთალო","მთაწმინდა","ძველი თბილისი","ჩუღურეთი","დიდუბე","ნაძალადევი","გლდანი","ისანი","სამგორი","დიდგორი"],en:["Vake","Saburtalo","Vake-Saburtalo","Mtatsminda","Old Town","Chughureti","Didube","Nadzaladevi","Gldani","Isani","Samgori","Didgori"]};
+const ICON=[
+'<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="10" y="6" width="36" height="44" rx="6"/><path d="M20 18h16M20 26h16M20 34h9"/></svg>',
+'<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 8h8l4 10-5 3a24 24 0 0 0 14 14l3-5 10 4v8a4 4 0 0 1-4 4C24 46 10 32 10 12a4 4 0 0 1 4-4z"/></svg>',
+'<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="8" y="8" width="40" height="40" rx="3"/><path d="M28 8v40M8 28h40"/><circle cx="24" cy="30" r="1.5" fill="currentColor"/></svg>'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang="ru";
+try{const s=localStorage.getItem("lang");if(T[s])lang=s;else if((navigator.language||"").startsWith("ka"))lang="ka";else if(!(navigator.language||"").startsWith("ru"))lang="en"}catch(e){}
+
+/* houses through the window */
+{let s=7,r=()=>(s=s*16807%2147483647)/2147483647,h="";const cols=["#f2e6d8","#e7d3bf","#d9c1a6","#f6efe6","#cfd8d6"];
+for(let x=150;x<550;){const w=34+r()*30,ht=40+r()*50,y=600-ht,c=cols[Math.floor(r()*cols.length)];
+h+=`<rect x="${x}" y="${y}" width="${w}" height="${ht}" fill="${c}"/><path d="M${x-3} ${y}l${w/2+3} -${12+r()*8} ${w/2+3} ${0}" fill="#a6411f"/>`;
+if(r()>.45)h+=`<rect x="${x+4}" y="${y+14}" width="${w-8}" height="9" fill="#2f7d86"/><path d="M${x+4} ${y+23}h${w-8}" stroke="#235e66" stroke-width="2"/>`;
+h+=`<rect x="${x+w/2-4}" y="${y+30}" width="8" height="11" fill="#33454a" opacity=".55"/>`;x+=w+2}
+$("#houses").innerHTML=h}
+
+const sel=new Set();
+function render(){
+  const t=T[lang];document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;if(t[k])e.textContent=t[k]});
+  document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t[e.dataset.ph]);
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
+  document.title=lang==="ka"?"ფანჯრების შეკეთება თბილისში":lang==="en"?"Window repair in Tbilisi":"Ремонт окон в Тбилиси";
+  $("#chips").innerHTML=t.chips.map((c,i)=>`<label class="chip"><input type="checkbox" value="${i}" ${sel.has(i)?"checked":""}><span>${esc(c)}</span></label>`).join("");
+  const dv=$("#district").value,wv=$("#when").value;
+  $("#district").innerHTML=D[lang].map((d,i)=>`<option value="${i}">${esc(d)}</option>`).join("")+`<option value="-1">${esc(t.anyD)}</option>`;
+  $("#when").innerHTML=t.times.map((d,i)=>`<option value="${i}">${esc(d)}</option>`).join("");
+  if(dv)$("#district").value=dv;if(wv)$("#when").value=wv;
+  $("#svcList").innerHTML=t.svc.map(([a,b])=>`<div><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join("");
+  $("#stepGrid").innerHTML=t.steps.map(([a,b],i)=>`<div>${ICON[i]}<h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join("");
+  $("#dist").innerHTML=D[lang].map(d=>`<span>${esc(d)}</span>`).join("");
+  $("#faq").innerHTML=t.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+}
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;try{localStorage.setItem("lang",lang)}catch(_){}render()});
+$("#chips").addEventListener("change",e=>{const v=+e.target.value;e.target.checked?sel.add(v):sel.delete(v)});
+$("#yr").textContent=new Date().getFullYear();
+
+$("#lf").addEventListener("submit",async e=>{
+  e.preventDefault();const t=T[lang],err=$("#err");err.textContent="";
+  const name=$("#name").value.trim(),phone=$("#phone").value.trim(),digits=phone.replace(/\D/g,"");
+  if(name.length<2){err.textContent=t.eName;$("#name").focus();return}
+  if(digits.length<9||digits.length>15){err.textContent=t.ePhone;$("#phone").focus();return}
+  const di=+$("#district").value,body={name,phone,lang,
+    issues:[...sel].sort().map(i=>T.ru.chips[i]),
+    district:di<0?T.ru.anyD:D.ru[di],when:T.ru.times[+$("#when").value],
+    note:$("#note").value.trim(),website:$("#website").value};
+  const b=$("#send");b.disabled=true;b.textContent=t.sending;
+  try{
+    const r=await fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    if(!r.ok)throw new Error(r.status);
+    $("#formBox").classList.add("sent");$("#done").classList.add("on");$("#lf").reset();sel.clear();render();
+  }catch(_){err.textContent=t.eNet}
+  finally{b.disabled=false;b.textContent=t.send}
+});
+$("#again").addEventListener("click",()=>{$("#formBox").classList.remove("sent");$("#done").classList.remove("on");$("#name").focus()});
+render();
+}
+</script>
+</body>
+</html>
