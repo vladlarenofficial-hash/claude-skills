@@ -92,12 +92,25 @@ summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:fl
 summary::after{content:"+";font:500 22px Unbounded,sans-serif;line-height:1;color:var(--brick)}
 details[open] summary::after{content:"–"}
 details p{margin-top:10px;color:var(--mute);max-width:60ch}
+.tg{display:flex;align-items:center;gap:16px;padding:14px 22px 14px 14px;border-radius:18px;background:#229ed9;color:#fff;text-decoration:none;transition:background .15s,transform .15s}
+.tg:hover{background:#1b8cc2}
+.tg:active{transform:translateY(1px)}
+.tg:focus-visible{outline:3px solid color-mix(in srgb,#229ed9 55%,transparent);outline-offset:2px}
+.tg svg{flex:none;width:48px;height:48px}
+.tg b{display:block;font-size:18px;line-height:1.25}
+.tg small{display:block;font-size:14px;opacity:.9}
+.tg::after{content:"→";margin-left:auto;font:500 22px Unbounded,sans-serif}
+.or{display:flex;align-items:center;gap:14px;color:var(--mute);font-size:14px;font-weight:600;margin:4px 0 -6px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.tg-sm{display:inline-flex;align-items:center;gap:10px;border-radius:14px;background:#229ed9;color:#fff;font:700 16px Manrope,"Noto Sans Georgian",sans-serif;padding:0 22px;min-height:54px;text-decoration:none}
+.tg-sm svg{width:24px;height:24px}
 .cta{background:var(--brick);color:#fff}
 .cta .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 .cta .btn{background:#fff;color:#0d1418}
 .cta .btn:hover{background:#ffe9e1}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;color:var(--mute);font-size:14px}
+@media(min-width:901px){.win{align-self:start;position:sticky;top:96px;height:min(calc(100svh - 128px),780px)}}
 @media(max-width:900px){.links{display:none}.hero{grid-template-columns:minmax(0,1fr)}.win{min-height:340px;order:-1}.lead{order:0}.svc,.area{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.row2,.list div,.steps .grid{grid-template-columns:minmax(0,1fr)}.list div{gap:6px}.win{min-height:260px;border-radius:20px}nav .btn{display:none}.lang{margin-left:auto}}
 </style>
@@ -106,7 +119,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="Okna Tbilisi"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="5" fill="#c4532f"/><rect x="7" y="7" width="14" height="14" rx="1.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M14 7v14M7 14h14" stroke="#fff" stroke-width="2.2"/></svg>Okna&nbsp;Tbilisi</a>
   <div class="links"><a href="#services" data-i="nServices">Услуги</a><a href="#how" data-i="nHow">Как работаем</a><a href="#faq" data-i="nFaq">Вопросы</a></div>
-  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="ka">ქარ</button><button type="button" data-l="ru">Рус</button><button type="button" data-l="en">Eng</button></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="ka">ქარ</button><button type="button" data-l="ru">Рус</button></div>
   <a class="btn" href="#request" data-i="nCta" style="min-height:44px">Оставить заявку</a>
 </div></nav>
 
@@ -115,6 +128,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <h1 data-i="h1">Окна, из которых не дует</h1>
     <p data-i="sub">Ремонтируем и регулируем пластиковые, алюминиевые и деревянные окна по всему Тбилиси. Оставьте заявку — мастер перезвонит и согласует время.</p>
     <div class="facts"><span data-i="f1">Выезд в день заявки</span><span data-i="f2">Цена до начала работ</span><span data-i="f3">Гарантия на работу</span></div>
+    <a class="tg" href="https://t.me/oknatbilisi_bot?start=site" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/><path d="M11 23.4l22.6-8.7c1-.4 1.9.2 1.6 1.8l-3.8 18c-.3 1.3-1 1.6-2.1 1l-5.8-4.3-2.8 2.7c-.3.3-.6.6-1.2.6l.4-5.9 10.8-9.8c.5-.4-.1-.7-.7-.3l-13.4 8.4-5.7-1.8c-1.3-.4-1.3-1.2.1-1.7z" fill="#229ed9"/></svg><span><b data-i="tg">Оставить заявку в Telegram</b><small data-i="tgS">Ответим в чате, номер отправите в один клик</small></span></a>
+    <div class="or" data-i="or">или заполните форму</div>
     <div id="formBox">
       <form id="lf" novalidate>
         <div class="row2">
@@ -190,7 +205,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band cta"><div class="wrap">
   <h2 data-i="cT" style="max-width:16em">Пока не началась зима — самое время</h2>
-  <a class="btn" href="#request" data-i="nCta">Оставить заявку</a>
+  <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="tg-sm" href="https://t.me/oknatbilisi_bot?start=site" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/><path d="M11 23.4l22.6-8.7c1-.4 1.9.2 1.6 1.8l-3.8 18c-.3 1.3-1 1.6-2.1 1l-5.8-4.3-2.8 2.7c-.3.3-.6.6-1.2.6l.4-5.9 10.8-9.8c.5-.4-.1-.7-.7-.3l-13.4 8.4-5.7-1.8c-1.3-.4-1.3-1.2.1-1.7z" fill="#229ed9"/></svg>Telegram</a><a class="btn" href="#request" data-i="nCta">Оставить заявку</a></div>
 </div></section>
 
 <footer class="band" style="padding-block:28px"><div class="wrap">
@@ -200,28 +215,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <script>
 {
 const T={
-ru:{nServices:"Услуги",nHow:"Как работаем",nFaq:"Вопросы",nCta:"Оставить заявку",h1:"Окна, из которых не дует",sub:"Ремонтируем и регулируем пластиковые, алюминиевые и деревянные окна по всему Тбилиси. Оставьте заявку — мастер перезвонит и согласует время.",f1:"Выезд в день заявки",f2:"Цена до начала работ",f3:"Гарантия на работу",lName:"Имя",lPhone:"Телефон",lWhat:"Что случилось",lDistrict:"Район",lTime:"Когда удобно",lNote:"Комментарий",phNote:"Например: три окна, одно не закрывается",send:"Вызвать мастера",privacy:"Телефон нужен только чтобы перезвонить. Никакого спама.",okT:"Заявка принята",okP:"Мастер перезвонит в течение 30 минут в рабочее время, с 9:00 до 21:00.",again:"Отправить ещё одну",sT:"Что чиним",sP:"Работаем с окнами и балконными дверями любых профилей. Если окно можно спасти — спасём, а не продадим новое.",hT:"Три шага до тёплой квартиры",aT:"Приезжаем во все районы Тбилиси",cT:"Пока не началась зима — самое время",foot:"Ремонт и регулировка окон · Тбилиси, Грузия",
+ru:{tg:"Оставить заявку в Telegram",tgS:"Ответим в чате, номер отправите в один клик",or:"или заполните форму",nServices:"Услуги",nHow:"Как работаем",nFaq:"Вопросы",nCta:"Оставить заявку",h1:"Окна, из которых не дует",sub:"Ремонтируем и регулируем пластиковые, алюминиевые и деревянные окна по всему Тбилиси. Оставьте заявку — мастер перезвонит и согласует время.",f1:"Выезд в день заявки",f2:"Цена до начала работ",f3:"Гарантия на работу",lName:"Имя",lPhone:"Телефон",lWhat:"Что случилось",lDistrict:"Район",lTime:"Когда удобно",lNote:"Комментарий",phNote:"Например: три окна, одно не закрывается",send:"Вызвать мастера",privacy:"Телефон нужен только чтобы перезвонить. Никакого спама.",okT:"Заявка принята",okP:"Мастер перезвонит в течение 30 минут в рабочее время, с 9:00 до 21:00.",again:"Отправить ещё одну",sT:"Что чиним",sP:"Работаем с окнами и балконными дверями любых профилей. Если окно можно спасти — спасём, а не продадим новое.",hT:"Три шага до тёплой квартиры",aT:"Приезжаем во все районы Тбилиси",cT:"Пока не началась зима — самое время",foot:"Ремонт и регулировка окон · Тбилиси, Грузия",
 eName:"Как к вам обращаться?",ePhone:"Проверьте номер телефона",eNet:"Не получилось отправить. Проверьте интернет и попробуйте ещё раз.",sending:"Отправляем…",anyD:"Не знаю / другой",
 chips:["Дует","Не закрывается","Сломана ручка","Запотевает","Треснул стеклопакет","Москитная сетка","Балконная дверь"],
 times:["Как можно скорее","Сегодня","Завтра","На выходных"],
 svc:[["Регулировка фурнитуры","Окно перестаёт продувать, створка закрывается легко и плотно."],["Замена уплотнителя","Новая резина по всему контуру: тише, теплее, без сквозняков."],["Ручки и фурнитура","Меняем сломанные ручки, петли, запоры, ставим детские замки."],["Стеклопакеты","Замена треснувшего или запотевшего стеклопакета, в том числе на энергосберегающий."],["Деревянные окна","Утепление, ремонт рам и створок в старых тбилисских домах."],["Москитные сетки","Изготовим по размеру и поставим за один визит."]],
 steps:[["Заявка","Оставляете телефон и пару слов о проблеме. Это минута."],["Звонок мастера","Уточняем детали, называем примерную цену и время приезда."],["Ремонт на месте","Обычно за один визит. Цена не меняется после начала работ."]],
 faq:[["Сколько стоит выезд?","Мастер назовёт стоимость выезда и работ по телефону, ещё до приезда."],["Сколько времени занимает ремонт?","Регулировка одного окна — около получаса. Замена стеклопакета обычно требует замера и второго визита."],["Вы работаете с деревянными окнами?","Да, в том числе со старыми рамами в исторических домах."],["Есть ли гарантия?","Да, на выполненные работы и установленные детали."]]},
-ka:{nServices:"სერვისები",nHow:"როგორ ვმუშაობთ",nFaq:"კითხვები",nCta:"განაცხადის დატოვება",h1:"ფანჯრები, საიდანაც არ უბერავს",sub:"ვარემონტებთ და ვარეგულირებთ პლასტმასის, ალუმინისა და ხის ფანჯრებს მთელ თბილისში. დატოვეთ განაცხადი — ოსტატი დაგირეკავთ და შევათანხმებთ დროს.",f1:"გამოძახება იმავე დღეს",f2:"ფასი სამუშაოს დაწყებამდე",f3:"გარანტია სამუშაოზე",lName:"სახელი",lPhone:"ტელეფონი",lWhat:"რა მოხდა",lDistrict:"რაიონი",lTime:"როდის გაწყობთ",lNote:"კომენტარი",phNote:"მაგალითად: სამი ფანჯარა, ერთი არ იკეტება",send:"ოსტატის გამოძახება",privacy:"ტელეფონი გვჭირდება მხოლოდ დასარეკად. სპამის გარეშე.",okT:"განაცხადი მიღებულია",okP:"ოსტატი დაგირეკავთ 30 წუთში, სამუშაო საათებში 9:00-დან 21:00-მდე.",again:"კიდევ ერთის გაგზავნა",sT:"რას ვარემონტებთ",sP:"ვმუშაობთ ნებისმიერი პროფილის ფანჯრებსა და აივნის კარებზე. თუ ფანჯრის გადარჩენა შეიძლება — გადავარჩენთ, ახალს არ მოგყიდით.",hT:"სამი ნაბიჯი თბილ ბინამდე",aT:"მოვდივართ თბილისის ყველა რაიონში",cT:"სანამ ზამთარი დაიწყება — ახლაა დრო",foot:"ფანჯრების შეკეთება და რეგულირება · თბილისი, საქართველო",
+ka:{tg:"განაცხადი Telegram-ში",tgS:"გიპასუხებთ ჩატში, ნომერს ერთი დაჭერით გამოგვიგზავნით",or:"ან შეავსეთ ფორმა",nServices:"სერვისები",nHow:"როგორ ვმუშაობთ",nFaq:"კითხვები",nCta:"განაცხადის დატოვება",h1:"ფანჯრები, საიდანაც არ უბერავს",sub:"ვარემონტებთ და ვარეგულირებთ პლასტმასის, ალუმინისა და ხის ფანჯრებს მთელ თბილისში. დატოვეთ განაცხადი — ოსტატი დაგირეკავთ და შევათანხმებთ დროს.",f1:"გამოძახება იმავე დღეს",f2:"ფასი სამუშაოს დაწყებამდე",f3:"გარანტია სამუშაოზე",lName:"სახელი",lPhone:"ტელეფონი",lWhat:"რა მოხდა",lDistrict:"რაიონი",lTime:"როდის გაწყობთ",lNote:"კომენტარი",phNote:"მაგალითად: სამი ფანჯარა, ერთი არ იკეტება",send:"ოსტატის გამოძახება",privacy:"ტელეფონი გვჭირდება მხოლოდ დასარეკად. სპამის გარეშე.",okT:"განაცხადი მიღებულია",okP:"ოსტატი დაგირეკავთ 30 წუთში, სამუშაო საათებში 9:00-დან 21:00-მდე.",again:"კიდევ ერთის გაგზავნა",sT:"რას ვარემონტებთ",sP:"ვმუშაობთ ნებისმიერი პროფილის ფანჯრებსა და აივნის კარებზე. თუ ფანჯრის გადარჩენა შეიძლება — გადავარჩენთ, ახალს არ მოგყიდით.",hT:"სამი ნაბიჯი თბილ ბინამდე",aT:"მოვდივართ თბილისის ყველა რაიონში",cT:"სანამ ზამთარი დაიწყება — ახლაა დრო",foot:"ფანჯრების შეკეთება და რეგულირება · თბილისი, საქართველო",
 eName:"როგორ მოგმართოთ?",ePhone:"შეამოწმეთ ტელეფონის ნომერი",eNet:"ვერ გაიგზავნა. შეამოწმეთ ინტერნეტი და სცადეთ ხელახლა.",sending:"იგზავნება…",anyD:"არ ვიცი / სხვა",
 chips:["უბერავს","არ იკეტება","სახელური გატყდა","ორთქლდება","მინაპაკეტი გაიბზარა","კოღოს ბადე","აივნის კარი"],
 times:["რაც შეიძლება მალე","დღეს","ხვალ","შაბათ-კვირას"],
 svc:[["ფურნიტურის რეგულირება","ფანჯარა აღარ უბერავს, ფრთა მარტივად და მჭიდროდ იკეტება."],["შუასადების შეცვლა","ახალი რეზინი მთელ კონტურზე: უფრო მშვიდი, თბილი, ორპირის გარეშე."],["სახელურები და ფურნიტურა","ვცვლით გატეხილ სახელურებს, ანჯამებს, საკეტებს, ვაყენებთ ბავშვის საკეტებს."],["მინაპაკეტები","გაბზარული ან ორთქლიანი მინაპაკეტის შეცვლა, მათ შორის ენერგოდამზოგავით."],["ხის ფანჯრები","დათბუნება, ჩარჩოებისა და ფრთების შეკეთება ძველ თბილისურ სახლებში."],["კოღოს ბადეები","დავამზადებთ ზომაზე და დავაყენებთ ერთ ვიზიტში."]],
 steps:[["განაცხადი","ტოვებთ ტელეფონს და ორ სიტყვას პრობლემაზე. ერთი წუთია."],["ოსტატის ზარი","ვაზუსტებთ დეტალებს, გეუბნებით სავარაუდო ფასსა და მოსვლის დროს."],["შეკეთება ადგილზე","ჩვეულებრივ ერთ ვიზიტში. ფასი არ იცვლება სამუშაოს დაწყების შემდეგ."]],
-faq:[["რა ღირს გამოძახება?","ოსტატი გეტყვით გამოძახებისა და სამუშაოს ფასს ტელეფონით, მოსვლამდე."],["რამდენ ხანს გრძელდება შეკეთება?","ერთი ფანჯრის რეგულირება — დაახლოებით ნახევარი საათი. მინაპაკეტის შეცვლას ჩვეულებრივ სჭირდება აზომვა და მეორე ვიზიტი."],["ხის ფანჯრებზე მუშაობთ?","დიახ, მათ შორის ძველ ჩარჩოებზე ისტორიულ სახლებში."],["არის გარანტია?","დიახ, შესრულებულ სამუშაოსა და დაყენებულ დეტალებზე."]]},
-en:{nServices:"Services",nHow:"How it works",nFaq:"FAQ",nCta:"Request a visit",h1:"Windows that stop the draught",sub:"We repair and adjust uPVC, aluminium and wooden windows all over Tbilisi. Leave a request and a technician will call you back to agree a time.",f1:"Same-day visits",f2:"Price agreed before work",f3:"Work guaranteed",lName:"Name",lPhone:"Phone",lWhat:"What's wrong",lDistrict:"District",lTime:"When suits you",lNote:"Comment",phNote:"E.g. three windows, one won't close",send:"Call a technician",privacy:"We only use your number to call you back. No spam.",okT:"Request received",okP:"A technician will call within 30 minutes during working hours, 9:00 to 21:00.",again:"Send another",sT:"What we fix",sP:"Windows and balcony doors of any profile. If a window can be saved, we save it rather than sell you a new one.",hT:"Three steps to a warm flat",aT:"We come to every district of Tbilisi",cT:"Before winter sets in is the right time",foot:"Window repair and adjustment · Tbilisi, Georgia",
-eName:"What should we call you?",ePhone:"Please check the phone number",eNet:"Couldn't send. Check your connection and try again.",sending:"Sending…",anyD:"Not sure / other",
-chips:["Draughty","Won't close","Broken handle","Fogging up","Cracked glass unit","Mosquito net","Balcony door"],
-times:["As soon as possible","Today","Tomorrow","At the weekend"],
-svc:[["Hardware adjustment","No more draughts; the sash closes easily and tightly."],["Seal replacement","New rubber all round: quieter, warmer, no draughts."],["Handles and hardware","Broken handles, hinges and locks replaced; child locks fitted."],["Glass units","Cracked or fogged units replaced, energy-saving glass available."],["Wooden windows","Insulation and frame repair in old Tbilisi houses."],["Mosquito nets","Made to measure and fitted in one visit."]],
-steps:[["Request","Leave your number and a few words about the problem. It takes a minute."],["Technician calls","We clarify the details and give you a rough price and arrival time."],["Repair on site","Usually in one visit. The price doesn't change once work starts."]],
-faq:[["How much is a call-out?","The technician tells you the call-out and job price by phone before coming."],["How long does a repair take?","Adjusting one window takes about half an hour. Replacing a glass unit usually needs measuring and a second visit."],["Do you work on wooden windows?","Yes, including old frames in historic houses."],["Is there a guarantee?","Yes, on the work done and the parts fitted."]]}};
-const D={ru:["Ваке","Сабуртало","Ваке-Сабуртало","Мтацминда","Старый город","Чугурети","Дидубе","Надзаладеви","Глдани","Исани","Самгори","Дидгори"],ka:["ვაკე","საბურთალო","ვაკე-საბურთალო","მთაწმინდა","ძველი თბილისი","ჩუღურეთი","დიდუბე","ნაძალადევი","გლდანი","ისანი","სამგორი","დიდგორი"],en:["Vake","Saburtalo","Vake-Saburtalo","Mtatsminda","Old Town","Chughureti","Didube","Nadzaladevi","Gldani","Isani","Samgori","Didgori"]};
+faq:[["რა ღირს გამოძახება?","ოსტატი გეტყვით გამოძახებისა და სამუშაოს ფასს ტელეფონით, მოსვლამდე."],["რამდენ ხანს გრძელდება შეკეთება?","ერთი ფანჯრის რეგულირება — დაახლოებით ნახევარი საათი. მინაპაკეტის შეცვლას ჩვეულებრივ სჭირდება აზომვა და მეორე ვიზიტი."],["ხის ფანჯრებზე მუშაობთ?","დიახ, მათ შორის ძველ ჩარჩოებზე ისტორიულ სახლებში."],["არის გარანტია?","დიახ, შესრულებულ სამუშაოსა და დაყენებულ დეტალებზე."]]}};
+const D={ru:["Ваке","Сабуртало","Ваке-Сабуртало","Мтацминда","Старый город","Чугурети","Дидубе","Надзаладеви","Глдани","Исани","Самгори","Дидгори"],ka:["ვაკე","საბურთალო","ვაკე-საბურთალო","მთაწმინდა","ძველი თბილისი","ჩუღურეთი","დიდუბე","ნაძალადევი","გლდანი","ისანი","სამგორი","დიდგორი"]};
 const ICON=[
 '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="10" y="6" width="36" height="44" rx="6"/><path d="M20 18h16M20 26h16M20 34h9"/></svg>',
 '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 8h8l4 10-5 3a24 24 0 0 0 14 14l3-5 10 4v8a4 4 0 0 1-4 4C24 46 10 32 10 12a4 4 0 0 1 4-4z"/></svg>',
@@ -229,7 +237,7 @@ const ICON=[
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let lang="ru";
-try{const s=localStorage.getItem("lang");if(T[s])lang=s;else if((navigator.language||"").startsWith("ka"))lang="ka";else if(!(navigator.language||"").startsWith("ru"))lang="en"}catch(e){}
+try{const s=localStorage.getItem("lang");if(T[s])lang=s}catch(e){}
 
 /* houses through the window */
 {let s=7,r=()=>(s=s*16807%2147483647)/2147483647,h="";const cols=["#f2e6d8","#e7d3bf","#d9c1a6","#f6efe6","#cfd8d6"];
@@ -245,7 +253,7 @@ function render(){
   document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;if(t[k])e.textContent=t[k]});
   document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t[e.dataset.ph]);
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
-  document.title=lang==="ka"?"ფანჯრების შეკეთება თბილისში":lang==="en"?"Window repair in Tbilisi":"Ремонт окон в Тбилиси";
+  document.title=lang==="ka"?"ფანჯრების შეკეთება თბილისში":"Ремонт окон в Тбилиси";
   $("#chips").innerHTML=t.chips.map((c,i)=>`<label class="chip"><input type="checkbox" value="${i}" ${sel.has(i)?"checked":""}><span>${esc(c)}</span></label>`).join("");
   const dv=$("#district").value,wv=$("#when").value;
   $("#district").innerHTML=D[lang].map((d,i)=>`<option value="${i}">${esc(d)}</option>`).join("")+`<option value="-1">${esc(t.anyD)}</option>`;
